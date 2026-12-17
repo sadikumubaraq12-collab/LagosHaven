@@ -44,7 +44,7 @@
       </div>
 
       <div class="grid">
-        <article class="card">
+        <article class="card" data-property="Lagoon View Villa (Banana Island, Ikoyi - ₦3,850,000,000)">
           <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80" alt="Waterfront villa in Banana Island, Ikoyi" />
           <div class="card-body">
             <span class="badge">C of O</span>
@@ -52,10 +52,11 @@
             <h3>Lagoon View Villa</h3>
             <p class="price">₦3,850,000,000</p>
             <p class="specs">6 Beds • 7.5 Baths • 1,150 sqm • Private Jetty</p>
+            <p class="card-cta">Inquire on WhatsApp &rarr;</p>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-property="Atlantic Sky Apartment (Eko Atlantic City - ₦1,450,000,000)">
           <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80" alt="Oceanfront apartment in Eko Atlantic City" />
           <div class="card-body">
             <span class="badge">Governor's Consent</span>
@@ -63,10 +64,11 @@
             <h3>Atlantic Sky Apartment</h3>
             <p class="price">₦1,450,000,000</p>
             <p class="specs">4 Beds • 5 Baths • 620 sqm • Ocean View</p>
+            <p class="card-cta">Inquire on WhatsApp &rarr;</p>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-property="Admiralty Courtyard Home (Lekki Phase 1 - ₦420,000,000)">
           <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80" alt="Modern terrace home in Lekki Phase 1" />
           <div class="card-body">
             <span class="badge">C of O</span>
@@ -74,10 +76,11 @@
             <h3>Admiralty Courtyard Home</h3>
             <p class="price">₦420,000,000</p>
             <p class="specs">4 Beds • 4.5 Baths • 380 sqm • Gated Estate</p>
+            <p class="card-cta">Inquire on WhatsApp &rarr;</p>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-property="Kofo Abayomi Suite (Victoria Island - ₦280,000 / night)">
           <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Serviced apartment in Victoria Island" />
           <div class="card-body">
             <span class="badge badge-gold">Shortlet</span>
@@ -85,6 +88,7 @@
             <h3>Kofo Abayomi Suite</h3>
             <p class="price">₦280,000 / night</p>
             <p class="specs">3 Beds • 3.5 Baths • 24/7 Power • Wi-Fi</p>
+            <p class="card-cta">Book via WhatsApp &rarr;</p>
           </div>
         </article>
       </div>
@@ -183,20 +187,74 @@
       <div>
         <a href="#" class="logo">Lagos<span>Haven</span></a>
         <p class="footer-copy">14 Adeola Odeku Street, Victoria Island, Lagos</p>
-        <p class="footer-copy">hello@lagoshaven.ng • +234 (0) 800 524 6742</p>
+        <p class="footer-copy">
+          hello@lagoshaven.ng • 
+          <a href="https://wa.me/234 803 822 1694" target="_blank" rel="noopener" class="wa-footer-link">
+            +234 (0) 803 822 1694 (WhatsApp)
+          </a>
+        </p>
       </div>
 
-      <form class="contact-form" action="#" method="post">
+      <form id="waContactForm" class="contact-form">
         <h3>Request Property Info</h3>
-        <input type="text" name="name" placeholder="Your Name" required />
-        <input type="email" name="email" placeholder="Your Email" required />
-        <button type="submit" class="btn-gold">Send Inquiry</button>
+        <input type="text" id="visitorName" name="name" placeholder="Your Name" required />
+        <input type="email" id="visitorEmail" name="email" placeholder="Your Email" required />
+        <input type="text" id="visitorInterest" name="interest" placeholder="Preferred District or Property (Optional)" />
+        <button type="submit" class="btn-gold">Send via WhatsApp</button>
       </form>
     </div>
 
     <div class="footer-bottom">
       <p>© 2026 LagosHaven. All rights reserved.</p>
     </div>
-  </footer> 
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a 
+    href="https://wa.me/2348005246742?text=Hello%20LagosHaven,%20I%20would%20like%20to%20inquire%20about%20a%20property." 
+    target="_blank" 
+    rel="noopener" 
+    class="wa-float"
+  >
+    Chat on WhatsApp
+  </a>
+
+  <!-- WhatsApp Integration Script -->
+  <script>
+    // Replace with your active WhatsApp number (international format without + or spaces)
+    const WHATSAPP_NUMBER = "234 803 822 1694";
+
+    function openWhatsApp(message) {
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    // 1. Handle Footer Inquiry Form
+    document.getElementById("waContactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("visitorName").value.trim();
+      const email = document.getElementById("visitorEmail").value.trim();
+      const interest = document.getElementById("visitorInterest").value.trim();
+
+      const message =
+        `Hello LagosHaven! I'd like to request property info.\n\n` +
+        `*Name:* ${name}\n` +
+        `*Email:* ${email}\n` +
+        `*Interest:* ${interest || "General Inquiry"}`;
+
+      openWhatsApp(message);
+    });
+
+    // 2. Make Each Property Card Clickable for Direct WhatsApp Inquiry
+    document.querySelectorAll(".card[data-property]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const propertyDetails = card.getAttribute("data-property");
+        const message = `Hello LagosHaven! I am interested in this listing: *${propertyDetails}*. Please share more details and viewing availability.`;
+        openWhatsApp(message);
+      });
+    });
+  </script>
+
+  <script src="script.js"></script>
 </body>
 </html>

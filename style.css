@@ -10,6 +10,8 @@
   --text: #16201c;
   --muted: #55635e;
   --border: #e1e5e2;
+  --wa-green: #25d366;
+  --wa-green-dark: #1ebe5d;
   --serif: 'Playfair Display', Georgia, serif;
   --sans: 'Plus Jakarta Sans', sans-serif;
 }
@@ -194,13 +196,6 @@ a {
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
-}
-/* Property Cards */
-.card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -257,6 +252,19 @@ a {
 .specs {
   font-size: 0.82rem;
   color: var(--muted);
+}
+
+.card-cta {
+  margin-top: 0.85rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--emerald-mid);
+}
+
+.card:hover .card-cta {
+  color: var(--gold-dark);
 }
 
 /* District Table */
@@ -358,6 +366,15 @@ details p {
   font-size: 0.9rem;
 }
 
+.wa-footer-link {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.wa-footer-link:hover {
+  text-decoration: underline;
+}
+
 .contact-form {
   display: flex;
   flex-direction: column;
@@ -387,4 +404,26 @@ details p {
   text-align: center;
   padding: 1rem;
   font-size: 0.82rem;
+}
+
+/* Floating WhatsApp Button */
+.wa-float {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: var(--emerald);
+  color: var(--white);
+  border: 1.5px solid var(--gold);
+  padding: 0.75rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(4, 47, 36, 0.28);
+  z-index: 99;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.wa-float:hover {
+  background: var(--emerald-mid);
+  transform: translateY(-2px);
 }
